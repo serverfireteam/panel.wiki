@@ -67,7 +67,7 @@ The class extends from the CrudController and it should implements 2 methods of 
 is responsible for displaying all the rows in the table which models represents. in this example it will display all the Categories in Category table with the id and name attributes. The routes for it is automatically configured and you just need to type http://yourdomain/panel/Category/all in the browser and you will see a list of categories like this:
 
 
-![List of Categories](https://raw.githubusercontent.com/serverfireteam/panel/master/public/img/all_categories_left.png)
+![List of Categories](https://raw.githubusercontent.com/serverfireteam/panel/master/public/img/all_categories.png)
 
 **edit method creates (Add, edit and show Buttons)**:
 by implementing edit method, the buttons are automatically working 
