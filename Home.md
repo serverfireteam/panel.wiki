@@ -1,7 +1,7 @@
 To have a CRUD page for your model, you have to do the following steps,
 ### Create Model
 
-Firstly need to create a model in your application, inside the models folder which extends from eloquent class, add an attribute and call it $table to class it should hold the name of the table, which the model represents.
+Firstly need to create a model in your application, inside the models folder. The model should which extend from eloquent class, add an attribute and call it $table to class it should hold the name of the table, which the model represents.
 Example:
 
 `class Category extends Eloquent {    `  <br />
