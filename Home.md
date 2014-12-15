@@ -22,7 +22,8 @@ for each entity you want to have CRUD links, you should add a pair of key and va
 key is the text you need to be displayed on the link in menu and the value is the name of your model. 
 
 ### Create Controller:
-After you need to create a controller in your application, go to the controllers directory and create a controller, this file should extend from the CrudController of the package.
+After you need to create a controller in your application, go to the controllers directory and create a controller, this file should extend from the CrudController of the package. Therefore you have to either add 
+`use Serverfireteam\Panel\CrudController; ` or `extends \Serverfireteam\Panel\CrudController`
 
 
     class CategoryController extends CrudController{
@@ -59,7 +60,7 @@ After you need to create a controller in your application, go to the controllers
       }    
      }
 
-The class extends from the CrudController and it should implements 2 methods of the all($entity) and edit($entity). This class is taking advantage of the Zofe/Rapyd package. You can find more details about it on the following link:
+The class extends from the CrudController and it should implements 2 methods of the class, all($entity) and edit($entity). This class is taking advantage of the Zofe/Rapyd package. You can find more details about it on the following link:
 [Zofe/Rapyd](https://github.com/zofe/rapyd-laravel/wiki/)
 
 **The all method**: 
@@ -68,7 +69,7 @@ is responsible for displaying all the rows in the table which models represents.
 
 ![List of Categories](https://raw.githubusercontent.com/serverfireteam/panel/master/public/img/all_categories_left.png)
 
-**Edit method creates Add, edit and show Buttons**:
+**edit method creates (Add, edit and show Buttons)**:
 by implementing edit method, the buttons are automatically working 
 buttons in interface. Add button is added to top left side of the list, by clicking on it you will be redirected to a page with the following url for adding new entities to your tables.
 http://yourdomain/panel/{nameOfModel}/all in this example http://yourdomain/panel/Category/edit
