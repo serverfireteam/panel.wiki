@@ -10,7 +10,7 @@ Example:
 
 
 ### Create config file:
-Create a file and name it config.php, add the following contents to it:
+Create a file and name it config.php inside the `app/config` folder, add the following contents to it:
 
 `return array (`
     `'crudItems' => array(`
