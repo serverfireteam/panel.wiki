@@ -64,12 +64,18 @@ After you need to create a controller in your application, go to the controllers
 The class extends from the CrudController and it should implements 2 methods of the all($entity) and edit($entity). This class is taking advantage of the Zofe/Rapyd package. You can find more details about it on the following link:
 [Zofe/Rapyd](https://github.com/zofe/rapyd-laravel/wiki/)
 
-### The all method: 
+**The all method**: 
 is responsible for displaying all the rows in the table which models represents in this case it will display all the Categories in Category table with the id and name attributes. The routes for it is automatically configured and you just need to type http://yourdomain/panel/Category/all in the browser and you will see a list of categories like this:
 
 
 ![List of Categories](https://raw.githubusercontent.com/serverfireteam/panel/master/public/img/all_categories_left.png)
 
-### Add Button:
-is automatically generated and is added to top left side of the list, by clicking on it you will be redirected to a the page with the following url for adding new entities to your tables.
+**Edit method creates Add, edit and show Buttons**:
+by implementing edit method, the buttons are automatically working 
+buttons in interface are automatically generated. Add button and is added to top left side of the list, by clicking on it you will be redirected to a the page with the following url for adding new entities to your tables.
 http://yourdomain/panel/{nameOfModel}/all in this example http://yourdomain/panel/Category/edit
+edit and show buttons are on the right side of each row in the list by clicking on them you can either display or edit one of the entities of the list.
+
+
+
+
