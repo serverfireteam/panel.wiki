@@ -54,3 +54,7 @@ The all method is responsible for displaying all the rows in the table which mod
 
 
 ![List of Categories](https://raw.githubusercontent.com/serverfireteam/panel/master/public/img/all_categories_left.png)
+
+### Add Button:
+is automatically generated and is added to top left side of the list, by clicking on it you will be redirected to a the page with the following url for adding new entities to your tables.
+http://yourdomain/panel/{nameOfModel}/all in this example http://yourdomain/panel/Category/edit
