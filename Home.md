@@ -45,7 +45,7 @@ After you need to create a controller in your application, go to the controllers
         $this->addStylesToGrid();          
                        
         return $this->returnView();
-   }                       ``
+   }                       
     public function edit($entity){
         
         parent::edit($entity);
