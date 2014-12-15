@@ -8,6 +8,20 @@ Example:
      `protected $table = 'category';` <br />
 `}`
 
+
+### Create config file:
+Create a file and name it config.php, add the following contents to it:
+
+`return array (`
+    `'crudItems' => array(`
+        `"Categories" => "Category"`
+    `)    `
+`); `
+
+for each entity you want to have CRUD links, you should add a pair of key and value to `crudItems ` array, the 
+key is the text you need to be displayed on the link in menu and the value is the name of your model. 
+
+### Create Controller:
 After you need to create a controller in your application, go to the controllers directory and create a controller, this file should extend from the CrudController of the package.
 
 
