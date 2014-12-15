@@ -38,8 +38,7 @@ After you need to create a controller in your application, go to the controllers
               
         `$this->edit = \DataEdit::source(new \Company());`
         
-        `$this->edit->label('Edit User');`
-        `$this->edit->link("rapyd-demo/filter","Articles", "TR")->back();`
+        `$this->edit->label('Edit Category');`
         `$this->edit->add('name','Name', 'text')->rule('required|min:5');`
         `$this->edit->add('description','description', 'text')->rule('required|min:5');`
       
