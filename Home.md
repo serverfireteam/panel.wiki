@@ -25,10 +25,10 @@ key is the text you need to be displayed on the link in menu and the value is th
 After you need to create a controller in your application, go to the controllers directory and create a controller, this file should extend from the CrudController of the package.
 
 
-`class CategoryController extends CrudController{
+    class CategoryController extends CrudController{
     
     
-    public  function all($entity){
+     public  function all($entity){
         
         parent::all($entity); 
         
@@ -37,18 +37,17 @@ After you need to create a controller in your application, go to the controllers
         $this->filter->add('name', 'Name', 'text');
         $this->filter->submit('search');
         $this->filter->reset('reset');
-        $this->filter->build();
-                
+        $this->filter->build();                
         $this->grid = \DataGrid::source($this->filter);
         $this->grid->add('id','ID', true)->style("width:100px");
         $this->grid->add('name','Name');
-        $this->addStylesToGrid();          
-                       
-        return $this->returnView();
-   }'                       
-    'public function edit($entity){
+        $this->addStylesToGrid();                                 
+        return $this->returnView(); 
+    } 
+   
+    public function edit($entity){
         
-        parent::edit($entity);
+         parent::edit($entity);
               
        $this->edit = \DataEdit::source(new \Category());
         
@@ -57,9 +56,8 @@ After you need to create a controller in your application, go to the controllers
         $this->edit->add('description','description', 'text')->rule('required|min:5');
       
         return $this->returnEditView();
-    }
-    
-}`
+      }    
+     }
 
 The class extends from the CrudController and it should implements 2 methods of the all($entity) and edit($entity). This class is taking advantage of the Zofe/Rapyd package. You can find more details about it on the following link:
 [Zofe/Rapyd](https://github.com/zofe/rapyd-laravel/wiki/)
