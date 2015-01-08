@@ -69,6 +69,22 @@ The class extends from the CrudController and it should implements 2 methods of 
 
 if you have already a controller with the same name, or you need to use this Class for any other purposes just add a namespace to the Controller, put it in a folder. Then, add this to your config file `'controllers' => 'namespace\of\yourFile'`
 
+For example, 
+
+     <?php
+        namespace App\Controllers\panel;
+
+       use Serverfireteam\Panel\CrudController;
+       use \Illuminate\Routing\Controllers;
+
+       class CategoryController extends CrudController{
+
+Then you need to add this to the config file array
+
+        'controllers' => 'App\Controllers\panel'
+then the controllers will be automatically load from this namespace. 
+
+
 **The all method**: 
 is responsible for displaying all the rows in the table which models represents. in this example it will display all the Categories in Category table with the id and name attributes. The routes for it is automatically configured and you just need to type http://yourdomain/panel/Category/all in the browser and you will see a list of categories like this:
 
@@ -82,7 +98,6 @@ http://yourdomain/panel/{nameOfModel}/all in this example http://yourdomain/pane
 edit and show buttons are on the right side of each row in the list by clicking on them you can either display or edit one of the entities of the list. The edit page looks like this: 
 
 ![Edit Category ](https://raw.githubusercontent.com/serverfireteam/panel/master/public/img/edit_category.png)
-
 
 
 
