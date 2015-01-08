@@ -79,7 +79,7 @@ For example,
 
        class CategoryController extends CrudController{
 
-Then you need to add this to the config file array
+Then you need to add this to the return array of config file
 
         'controllers' => 'App\Controllers\panel'
 then the controllers will be automatically load from this namespace. 
