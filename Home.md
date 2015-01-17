@@ -9,8 +9,16 @@ Example:
 `}`
 
 
-### Create config file:
-Create a file and name it config.php inside the `app/config` folder, add the following contents to it:
+### Modifying config file:
+You can publish the config of the package by this command `php artisan config:publish Serverfireteam/panel`
+It will create a `config.php` file in the folder `YourApplication\app\config\packages\serverfireteam\panel\` and it has the following content: 
+
+`return array (`
+    `'crudItems' => array(`
+        `"Categories" => "Category"`
+    `)    `
+`); `
+in order to get it working with our example just modify the array like below:
 
 `return array (`
     `'crudItems' => array(`
