@@ -15,7 +15,6 @@ It will create a `config.php` file in the folder `YourApplication\app\config\pac
 
 `return array (`
     `'crudItems' => array(`
-        `"Categories" => "Category"`
     `)    `
 `); `
 in order to get it working with our example just modify the array like below:
