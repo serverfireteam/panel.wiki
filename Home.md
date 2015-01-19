@@ -12,7 +12,7 @@ Example:
 ### Modifying config file:
 You can publish the config of the package by this command
 
-`php artisan config:publish Serverfireteam/panel`
+`php artisan config:publish serverfireteam/panel`
 
 It will create a `config.php` file in the folder `YourApplication\app\config\packages\serverfireteam\panel\` and it has the following content: 
 
