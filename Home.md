@@ -50,8 +50,7 @@ To create a controller in your application, go to the controllers directory and 
         $this->filter = \DataFilter::source(new Category());
         $this->filter->add('id', 'ID', 'text');
         $this->filter->add('name', 'Name', 'text');
-        $this->filter->submit('search');
-        $this->filter->reset('reset');
+        $this->finalizeFilter($this->filter);
         $this->filter->build();                
         $this->grid = \DataGrid::source($this->filter);
         $this->grid->add('id','ID', true)->style("width:100px");
