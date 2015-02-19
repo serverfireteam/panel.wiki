@@ -1,7 +1,7 @@
-To have a CRUD page for your model, you have to do the following steps,
+To have a CRUD page for your model, you have to do the following steps :
 ### Create Model
 
-Firstly need to create a model in your application, inside the models folder. The model should which extend from eloquent class, add an attribute and call it $table to class it should hold the name of the table, which the model represents.
+First you need to create a model for your application, inside the models folder. The model should be extended from the eloquent class. You should add an attribute named $table to the model class which holds the name of the table that this model represents.
 Example:
 
 `class Category extends Eloquent {    `  <br />
@@ -9,18 +9,18 @@ Example:
 `}`
 
 
-### Modifying config file:
-You can publish the config of the package by this command
+### Modifying config file for laravel 4.2 :
+If you are using the laravel 4.2 version of the panel, you can publish the config of the package by the following command :
 
 `php artisan config:publish serverfireteam/panel`
 
-It will create a `config.php` file in the folder `YourApplication\app\config\packages\serverfireteam\panel\` and it has the following content: 
+It will create a `config.php` file in the folder `YourApplication\app\config\packages\serverfireteam\panel\` and it has the following contents: 
 
 `return array (`
     `'crudItems' => array(`
     `)    `
 `); `
-in order to get it working with our example just modify the array like below:
+In order to get it working with our example just modify the array as the following array:
 
 `return array (`
     `'crudItems' => array(`
@@ -28,8 +28,23 @@ in order to get it working with our example just modify the array like below:
     `)    `
 `); `
 
-for each entity you want to have CRUD links, you should add a pair of key and value to `crudItems ` array, the 
-key is the text you need to be displayed on the link in menu and the value is the name of your model. The dashboard will look like this after these changes, a link to CRUD of categories is added to the left side of the page and a also a box that contains the same link. The link is like http://yourdomain/panel/Category/all.
+### Modifying config file for laravel 5 :
+In laravel 5 version of the panel, the `YourApplication\config\panel.php` file contains the configuration of the panel : 
+
+`return array (`
+    `'crudItems' => array(`
+    `)    `
+`); `
+
+In order to get it working with our example just modify the array as the following array:
+
+`return array (`
+    `'crudItems' => array(`
+        `"Categories" => "Category"`
+    `)    `
+`); `
+
+for each entity you want to have CRUD links, you should add a pair of key and values to `crudItems ` array, the key is the text you need to be displayed on the link in menu and the value is the name of your model. The dashboard will look like this after these changes, a link to CRUD of categories is added to the left side of the page and a also a box that contains the same link. The link is like http://yourdomain/panel/Category/all.
 
 ![dashboard of panel](https://raw.githubusercontent.com/serverfireteam/panel/master/public/img/dashboard.png)
 
@@ -40,10 +55,9 @@ To create a controller in your application, go to the controllers directory and 
 `use Serverfireteam\Panel\CrudController; ` or `extends \Serverfireteam\Panel\CrudController`
 
 
-    class CategoryController extends CrudController{
+    class CategoryController extends CrudController {    
     
-    
-     public  function all($entity){
+     public  function all($entity) {
         
         parent::all($entity); 
         
@@ -59,7 +73,7 @@ To create a controller in your application, go to the controllers directory and 
         return $this->returnView(); 
     } 
    
-    public function edit($entity){
+    public function edit($entity) {
         
          parent::edit($entity);
               
@@ -73,12 +87,12 @@ To create a controller in your application, go to the controllers directory and 
       }    
      }
 
-The class extends from the CrudController and it should implements 2 methods of the class, all($entity) and edit($entity). This class is taking advantage of the Zofe/Rapyd package. You can find more details about it on the following link:
+The class extends from the CrudController and it should implement two methods of the class, all($entity) and edit($entity). This class is taking advantage of the Zofe/Rapyd package. You can find more details about it on the following link:
 [Zofe/Rapyd](https://github.com/zofe/rapyd-laravel/wiki/)
 
-if you have already a controller with the same name, or you need to use this Class for any other purposes just add a namespace to the Controller, put it in a folder. Then, add this to your config file `'controllers' => 'namespace\of\yourFile'`
+if you already have a controller with the same name, or you need to use this class for any other purposes, just add a namespace to the controller and put it in a folder. Then add this to your config file `'controllers' => 'namespace\of\yourFile'`
 
-For example, 
+For example,
 
      <?php
         namespace App\Controllers\panel;
@@ -86,25 +100,30 @@ For example,
        use Serverfireteam\Panel\CrudController;
        use \Illuminate\Routing\Controllers;
 
-       class CategoryController extends CrudController{
+       class CategoryController extends CrudController {
 
-Then you need to add this to the return array of config file
+Then you need to add this to the array returned in config file of panel :
 
         'controllers' => 'App\Controllers\panel'
-then the controllers will be automatically load from this namespace. 
+
+Then the controllers will be automatically loaded from this namespace. 
 
 
 **The all method**: 
-is responsible for displaying all the rows in the table which models represents. in this example it will display all the Categories in Category table with the id and name attributes. The routes for it is automatically configured and you just need to type http://yourdomain/panel/Category/all in the browser and you will see a list of categories like this:
+It is responsible for displaying all the rows from the table that the model represents. In this example it will display all the Categories from Category table with the id and name attributes. The routes for it is automatically configured and you just need to type http://yourdomain/panel/Category/all in the browser and you will see a list of categories like this:
 
 
 ![List of Categories](https://raw.githubusercontent.com/serverfireteam/panel/master/public/img/all_categories.png)
 
-**edit method creates (Add, edit and show Buttons)**:
-by implementing edit method, the buttons are automatically working 
-buttons in interface. Add button is added to top left side of the list, by clicking on it you will be redirected to a page with the following url for adding new entities to your tables.
-http://yourdomain/panel/{nameOfModel}/all in this example http://yourdomain/panel/Category/edit
-edit and show buttons are on the right side of each row in the list by clicking on them you can either display or edit one of the entities of the list. The edit page looks like this: 
+**edit method (Add, edit and show Buttons)**:
+By implementing the edit method, the buttons are automatically working 
+buttons in interface. Add button is added to top left side of the list, by clicking on it you will be redirected to a page with the following url for adding new entities to your tables :
+http://yourdomain/panel/{nameOfModel}/all 
+
+In this example : 
+http://yourdomain/panel/Category/edit
+
+edit and show buttons are on the right side of each row in the list. By clicking on them you can either display or edit one of the entities of the list. The edit page looks like this: 
 
 ![Edit Category ](https://raw.githubusercontent.com/serverfireteam/panel/master/public/img/edit_category.png)
 
