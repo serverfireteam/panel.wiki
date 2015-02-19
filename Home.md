@@ -4,45 +4,44 @@ To have a CRUD page for your model, you have to do the following steps :
 First you need to create a model for your application, inside the models folder. The model should be extended from the eloquent class. You should add an attribute named $table to the model class which holds the name of the table that this model represents.
 Example:
 
-`class Category extends Eloquent {    `  <br />
-     `protected $table = 'category';` <br />
-`}`
+    class Category extends Eloquent {
+        protected $table = 'category';
+    }
 
 
 ### Modifying config file for laravel 4.2 :
 If you are using the laravel 4.2 version of the panel, you can publish the config of the package by the following command :
 
-`php artisan config:publish serverfireteam/panel`
+    php artisan config:publish serverfireteam/panel
 
 It will create a `config.php` file in the folder `YourApplication\app\config\packages\serverfireteam\panel\` and it has the following contents: 
 
-`return array (`<br/>
-    `'crudItems' => array(`<br />
-    `)    `<br />
-`); `<br />
+    return array (
+        'crudItems' => array( )
+    );
+
 In order to get it working with our example just modify the array as the following array:
 
-`return array (`<br />
-    `'crudItems' => array(`<br />
-        `"Categories" => "Category"`<br />
-    `)    `<br/>
-`); `<br />
+    return array (
+        'crudItems' => array(
+              "Categories" => "Category"
+        )
+    );
 
 ### Modifying config file for laravel 5 :
 In laravel 5 version of the panel, the `YourApplication\config\panel.php` file contains the configuration of the panel : 
 
-`return array (`<br />
-    `'crudItems' => array(`<br />
-    `)    `<br />
-`); `<br />
+    return array (
+        'crudItems' => array( )
+    );
 
 In order to get it working with our example just modify the array as the following array:
 
-`return array (`<br />
-    `'crudItems' => array(`<br/>
-        `"Categories" => "Category"`<br />
-    `)    `<br />
-`); `<br />
+    return array (
+        'crudItems' => array(
+            "Categories" => "Category"
+        )
+    );
 
 for each entity you want to have CRUD links, you should add a pair of key and values to `crudItems ` array, the key is the text you need to be displayed on the link in menu and the value is the name of your model. The dashboard will look like this after these changes, a link to CRUD of categories is added to the left side of the page and a also a box that contains the same link. The link is like http://yourdomain/panel/Category/all.
 
