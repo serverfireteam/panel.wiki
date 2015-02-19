@@ -14,7 +14,7 @@ If you are using the laravel 4.2 version of the panel, you can publish the confi
 
     php artisan config:publish serverfireteam/panel
 
-It will create a `config.php` file in the folder `YourApplication\app\config\packages\serverfireteam\panel\` and it has the following contents: 
+It will create a `config.php` file in the folder `YourApplication/app/config/packages/serverfireteam/panel/` and it has the following contents: 
 
     return array (
         'crudItems' => array( )
@@ -29,7 +29,7 @@ In order to get it working with our example just modify the array as the followi
     );
 
 ### Modifying config file for laravel 5 :
-In laravel 5 version of the panel, the `YourApplication\config\panel.php` file contains the configuration of the panel : 
+In laravel 5 version of the panel, the `YourApplication/config/panel.php` file contains the configuration of the panel : 
 
     return array (
         'crudItems' => array( )
@@ -43,7 +43,7 @@ In order to get it working with our example just modify the array as the followi
         )
     );
 
-for each entity you want to have CRUD links, you should add a pair of key and values to `crudItems ` array, the key is the text you need to be displayed on the link in menu and the value is the name of your model. The dashboard will look like this after these changes, a link to CRUD of categories is added to the left side of the page and a also a box that contains the same link. The link is like http://yourdomain/panel/Category/all.
+for each entity you want to have CRUD links, you should add a pair of key and values to 'crudItems' array, the key is the text you need to be displayed on the link in menu and the value is the name of your model. The dashboard will look like this after these changes, a link to CRUD of categories is added to the left side of the page and a also a box that contains the same link. The link is like http://yourdomain/panel/Category/all.
 
 ![dashboard of panel](https://raw.githubusercontent.com/serverfireteam/panel/master/public/img/dashboard.png)
 
@@ -51,7 +51,7 @@ In order to get that link working we need to create a Controller.
 
 ### Creating the Controller:
 To create a controller in your application, go to the controllers directory and create a controller, this file should extend from the CrudController of the package. Therefore you have to either add 
-`use Serverfireteam\Panel\CrudController; ` or `extends \Serverfireteam\Panel\CrudController`
+`use Serverfireteam\Panel\CrudController;` or `extends \Serverfireteam\Panel\CrudController`
 
 
     class CategoryController extends CrudController {    
@@ -89,17 +89,19 @@ To create a controller in your application, go to the controllers directory and 
 The class extends from the CrudController and it should implement two methods of the class, all($entity) and edit($entity). This class is taking advantage of the Zofe/Rapyd package. You can find more details about it on the following link:
 [Zofe/Rapyd](https://github.com/zofe/rapyd-laravel/wiki/)
 
-if you already have a controller with the same name, or you need to use this class for any other purposes, just add a namespace to the controller and put it in a folder. Then add this to your config file `'controllers' => 'namespace\of\yourFile'`
+if you already have a controller with the same name, or you need to use this class for any other purposes, just add a namespace to the controller and put it in a folder. Then define the namespace in your config file :
 
-For example,
+    'controllers' => 'namespace\of\yourFile'
+
+For example :
 
      <?php
         namespace App\Controllers\panel;
 
-       use Serverfireteam\Panel\CrudController;
-       use \Illuminate\Routing\Controllers;
+        use Serverfireteam\Panel\CrudController;
+        use \Illuminate\Routing\Controllers;
 
-       class CategoryController extends CrudController {
+        class CategoryController extends CrudController {
 
 Then you need to add this to the array returned in config file of panel :
 
