@@ -1,5 +1,5 @@
 To have a CRUD page for your model, you have to do the following steps :
-### Create Model
+### Creating the Model
 
 First you need to create a model for your application, inside the models folder. The model should be extended from the eloquent class. You should add an attribute named $table to the model class which holds the name of the table that this model represents.
 Example:
@@ -16,33 +16,33 @@ If you are using the laravel 4.2 version of the panel, you can publish the confi
 
 It will create a `config.php` file in the folder `YourApplication\app\config\packages\serverfireteam\panel\` and it has the following contents: 
 
-`return array (`
-    `'crudItems' => array(`
-    `)    `
-`); `
+`return array (`<br/>
+    `'crudItems' => array(`<br />
+    `)    `<br />
+`); `<br />
 In order to get it working with our example just modify the array as the following array:
 
-`return array (`
-    `'crudItems' => array(`
-        `"Categories" => "Category"`
-    `)    `
-`); `
+`return array (`<br />
+    `'crudItems' => array(`<br />
+        `"Categories" => "Category"`<br />
+    `)    `<br/>
+`); `<br />
 
 ### Modifying config file for laravel 5 :
 In laravel 5 version of the panel, the `YourApplication\config\panel.php` file contains the configuration of the panel : 
 
-`return array (`
-    `'crudItems' => array(`
-    `)    `
-`); `
+`return array (`<br />
+    `'crudItems' => array(`<br />
+    `)    `<br />
+`); `<br />
 
 In order to get it working with our example just modify the array as the following array:
 
-`return array (`
-    `'crudItems' => array(`
-        `"Categories" => "Category"`
-    `)    `
-`); `
+`return array (`<br />
+    `'crudItems' => array(`<br/>
+        `"Categories" => "Category"`<br />
+    `)    `<br />
+`); `<br />
 
 for each entity you want to have CRUD links, you should add a pair of key and values to `crudItems ` array, the key is the text you need to be displayed on the link in menu and the value is the name of your model. The dashboard will look like this after these changes, a link to CRUD of categories is added to the left side of the page and a also a box that contains the same link. The link is like http://yourdomain/panel/Category/all.
 
@@ -50,7 +50,7 @@ for each entity you want to have CRUD links, you should add a pair of key and va
 
 In order to get that link working we need to create a Controller.
 
-### Create Controller:
+### Creating the Controller:
 To create a controller in your application, go to the controllers directory and create a controller, this file should extend from the CrudController of the package. Therefore you have to either add 
 `use Serverfireteam\Panel\CrudController; ` or `extends \Serverfireteam\Panel\CrudController`
 
