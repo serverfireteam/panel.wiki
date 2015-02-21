@@ -4,7 +4,7 @@
 
     ```json
     {
-        "require-dev": {
+        "require": {
             "serverfireteam/panel": "1.1.*"
         },
     }
