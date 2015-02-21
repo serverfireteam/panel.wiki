@@ -3,14 +3,14 @@ Here we explain how you can add different types of fields to your DataEdit / Dat
 - text (input field) 
 ```php
 $form->add('title', 'Title', 'text'); // field name, label, type
-  //short syntax
-$form->text('title', 'Title'); // field name, label
+
+$form->text('title', 'Title'); // field name, label (short syntax)
 ```
-- checkbox (usually used for boolean (0 or 1) values,  but it can be configured for different values (to be usable for enum fields)
+- checkbox (usually used for boolean (0 or 1) values,  but it can be configured on different values (to be usable also for enum fields))
 ```php
-$edit->add('public', 'Public', 'checkbox');
-  // short syntax
- $edit->checkbox('title', 'Title'); // field name, label
+ $edit->add('public', 'Public', 'checkbox');
+
+ $edit->checkbox('title', 'Title'); // field name, label (short syntax)
 ```
 - checkboxgroup (checkbox list), usually using relation.fieldname to store values in a pivot table, for a belongsTo relation
 ```php
