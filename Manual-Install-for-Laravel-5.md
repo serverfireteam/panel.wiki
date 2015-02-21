@@ -23,7 +23,7 @@ And run the composer update command, the package and its dependencies will be in
 4. Run the following command in order to publish configs, views and assets : 
 
     ```bash
-    php artisan vendor:publish "serverfireteam/panel"
+    php artisan vendor:publish
     ```
 
 5. Go to the root of your project and run this command in order to set up the database :
