@@ -56,4 +56,4 @@ For laravel 5.1 use 1.3.*
 
 
 
-[>Next (Make crud with crud commands) ](/wiki/crud-commands)
+[>Next (Make crud with crud commands) ](/serverfireteam/panel/wiki/crud-commands)
